@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scheduler</title>
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: monospace;
+      font-size: 13px;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    h1 {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .section {
+      border-top: 1px solid currentColor;
+      padding-top: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .field {
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      display: block;
+      width: 100%;
+      font-family: inherit;
+      font-size: inherit;
+      padding: 3px 4px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-row button {
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      padding: 3px 8px;
+    }
+
+    #file-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-style: italic;
+      font-size: 11px;
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inline-row label {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    #generate-btn {
+      display: block;
+      width: 100%;
+      padding: 9px;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    #generate-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    #status {
+      margin-top: 8px;
+      font-size: 11px;
+      min-height: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>SCHEDULER</h1>
+
+  <!-- ── Task file ── -->
+  <div class="section">
+    <div class="section-label">Task File</div>
+    <div class="file-row">
+      <button id="pick-file-btn">Choose File</button>
+      <span id="file-name">No file selected</span>
+    </div>
+  </div>
+
+  <!-- ── Current state ── -->
+  <div class="section">
+    <div class="section-label">Current State</div>
+    <div class="grid-3">
+      <div class="field">
+        <label for="date-time">Date &amp; Time</label>
+        <input type="text" id="date-time" placeholder="YYYY-MM-DD HH:MM" />
+      </div>
+      <div class="field">
+        <label for="mood">Mood</label>
+        <input type="text" id="mood" placeholder="focused, anxious…" />
+      </div>
+      <div class="field">
+        <label for="energy">Energy (1–5)</label>
+        <input type="number" id="energy" min="1" max="5" placeholder="3" />
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="location">Location / Expected Changes</label>
+        <input type="text" id="location" placeholder="e.g. home desk, driving at 5pm" />
+      </div>
+      <div class="field">
+        <label for="constraints">Physical Constraints</label>
+        <input type="text" id="constraints" placeholder="e.g. headache, no desk" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Planning window ── -->
+  <div class="section">
+    <div class="section-label">Planning Window</div>
+    <div class="field">
+      <label for="duration">Total Time to Schedule</label>
+      <input type="text" id="duration" placeholder="e.g. 3 hours, 90 minutes" />
+    </div>
+    <div class="field">
+      <label for="commitments">Fixed Commitments (cannot be moved)</label>
+      <textarea id="commitments" rows="2" placeholder="e.g. Call with client 15:00–15:30"></textarea>
+    </div>
+  </div>
+
+  <!-- ── Additional context ── -->
+  <div class="section">
+    <div class="section-label">Additional Context</div>
+    <div class="field">
+      <textarea id="additional-context" rows="3" placeholder="Upcoming stressors, preferences, anything not captured above…"></textarea>
+    </div>
+  </div>
+
+  <!-- ── Options ── -->
+  <div class="section">
+    <div class="section-label">Options</div>
+    <div class="inline-row">
+      <input type="checkbox" id="reasoning-toggle" />
+      <label for="reasoning-toggle">Include scheduling reasoning in output</label>
+    </div>
+  </div>
+
+  <!-- ── Generate ── -->
+  <button id="generate-btn">GENERATE SCHEDULE</button>
+  <div id="status"></div>
+
+  <script src="src/main.js"></script>
+</body>
+</html>

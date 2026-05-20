@@ -1,0 +1,28 @@
+[package]
+name = "scheduler"
+version = "0.1.0"
+description = "AI-powered schedule generator"
+authors = []
+edition = "2021"
+rust-version = "1.60"
+default-run = "scheduler"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+tauri = { version = "1.5", features = [
+  "dialog-open",
+  "dialog-save",
+  "fs-all",
+  "path-all",
+  "http-all",
+] }
+reqwest = { version = "0.11", features = ["json"] }
+tokio = { version = "1", features = ["full"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
